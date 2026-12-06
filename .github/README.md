@@ -43,8 +43,8 @@ Presets page. I only changed the wallpapers. The orange accent color is set in t
 | **Preset** | A saved full-desktop preset, `mary` (colors, wallpaper, lock screen, avatar, banner), on top of the Suisei V2 look. | `illogical-impulse/presets/mary.json` |
 | **Trimmed repo** | Configs for apps I no longer use (foot, Kvantum, mpv, Konsole and others) were removed, and the installer no longer references them. The default terminal is kitty. | `sdata/subcmd-install/` |
 
-The preset's images are **not** in this repo, and its paths point at the author's own folders. Before
-applying it, change the paths in `illogical-impulse/presets/mary.json` to your own images, or put your
+I recommend using other presets from the online gallery or creating your own. But if you want to try mine:
+its images are **not** in this repo, and its paths point at my own folders. Before applying it, change the paths in `illogical-impulse/presets/mary.json` to your own images, or put your
 images in one general folder (for example `~/Pictures/Wallpapers`) and point the preset there.
 
 ## Dependencies
