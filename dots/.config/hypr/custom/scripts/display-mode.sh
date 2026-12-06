@@ -5,8 +5,8 @@
 #   display-mode.sh watch    -> run `ensure` whenever a monitor is unplugged
 # The chosen layout is persisted to ~/.config/hypr/monitors.lua (sourced by hyprland.lua).
 
-INTERNAL_MODE="1920x1080@165.01"
-EXTERNAL_MODE="1920x1080@74.97"
+INTERNAL_MODE="preferred"   # or e.g. "1920x1080@60"
+EXTERNAL_MODE="preferred"
 MONITORS_CONF="$HOME/.config/hypr/monitors.lua"
 
 monitors="$(hyprctl monitors all -j 2>/dev/null)"
