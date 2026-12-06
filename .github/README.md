@@ -1,178 +1,144 @@
 <div align="center">
-    <h1>【 end_4's Hyprland dotfiles 】</h1>
-    <h3></h3>
-</div>
 
-<div align="center"> 
+# aldoyfa's Hyprland desktop
 
-![](https://img.shields.io/github/last-commit/end-4/dots-hyprland?&style=for-the-badge&color=8ad7eb&logo=git&logoColor=D9E0EE&labelColor=1E202B)
-![](https://img.shields.io/github/stars/end-4/dots-hyprland?style=for-the-badge&logo=andela&color=86dbd7&logoColor=D9E0EE&labelColor=1E202B)
-![](https://img.shields.io/github/repo-size/end-4/dots-hyprland?color=86dbce&label=SIZE&logo=protondrive&style=for-the-badge&logoColor=D9E0EE&labelColor=1E202B)
-<a href="https://discord.gg/GtdRBXgMwq"> <img alt="Dynamic JSON Badge" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscordapp.com%2Fapi%2Finvites%2FGtdRBXgMwq%3Fwith_counts%3Dtrue&query=approximate_member_count&style=for-the-badge&logo=discord&logoColor=D9E0EE&label=discord&labelColor=%231E202B&color=86dbc0&link=https%3A%2F%2Fdiscord.gg%2FGtdRBXgMwq"> </a>
+My personal desktop config for **CachyOS + Hyprland**, built on top of
+[end-4's illogical-impulse](https://github.com/end-4/dots-hyprland) and the
+[end4-pC](https://github.com/pctrade/end4-pC) shell fork.
 
 </div>
 
-<div align="center">
-    <h2>• overview •</h2>
-    <h3></h3>
-</div>
+> This is a **personal config**, tuned to my own laptop and habits. It is shared as a reference, not as a
+> supported product. Expect hardcoded paths, my own presets, and choices that may not suit you.
 
-> [!WARNING]  
-> Hyprland 0.55 update:
-> If your distro has not shipped Hyprland 0.55 and/or you're not ready for it, you should switch to the Pre-Hyprland Luaification release (or not update yet, if you're going to do that). See the wiki for more info: [Install](https://ii.clsty.link/en/ii-qs/01setup/#automated-installation) | [Update](https://ii.clsty.link/en/ii-qs/01setup/#updating)
+## What this is
 
-<details> 
-  <summary>What this is/isn't</summary>
+- **Hyprland** (Lua config, 0.55 or newer) with a **Quickshell** desktop shell: bar, sidebars, launcher,
+  overview, lock screen, settings app and widgets.
+- The shell I run is **`end4-pC`**, a fork of `ii` by [@pctrade](https://github.com/pctrade). The original `ii`
+  shell is still in the repo as `dots/.config/quickshell/ii`. Which one loads is set by `qsConfig` in
+  `dots/.config/hypr/hyprland/variables.lua`.
+- Colors are generated from the wallpaper (Material You, via `matugen`), unless an accent color is set in the
+  shell config.
+- This repo is a fork of `end-4/dots-hyprland`. The installer, the multi-distro scaffolding under `sdata/`,
+  and most of `dots/` come from upstream. See [Credits](#credits).
 
-  - Technically, configuration files
-  - Realistically, mostly the custom graphical shell
-  - NOT a system setup script: no graphic drivers, no zram setup, etc.
-  
-</details>
+## What I added or changed
 
-<details> 
-  <summary>Notable features</summary>
-     
-  - **Overview**: Shows open apps with live previews
-  - **AI**: Gemini, Ollama, and more
-  - **QoL**: screen translation, anti-flashbang, Google Lens
-  - **Material themes**: Choose your wallpaper, done, enjoy
-  - **Transparent installation**: Every command is shown before it's run
-</details>
+| Area | What it does | Where |
+|---|---|---|
+| **Display modes** | `Super+P` opens a menu: duplicate, extend left or right, laptop only, external only. The choice is saved and survives reboots. | `hypr/custom/scripts/display-mode.sh`, `monitor-menu.sh`, `hypr/monitors.lua` |
+| **Refresh rates** | Laptop panel at 165 Hz, external HDMI monitor at 75 Hz. | `display-mode.sh` |
+| **Power profiles** | Plugged in = `performance`. On battery = `power-saver`. Switches by itself when you plug or unplug. | `hypr/custom/scripts/power-profile.sh` |
+| **Idle and sleep** | Lock at 5 min, screen off at 5.5 min. Sleep after 10 min **only on battery**, never on AC. | `hypr/hypridle.conf`, `hypr/custom/scripts/suspend-on-battery.sh` |
+| **One password prompt** | Auto-login into Hyprland, then the shell's lock screen asks for the password once and also unlocks the keyring. | `illogical-impulse/config.json` (`lock.*`) and [SDDM autologin](#one-password-prompt-sddm-autologin) |
+| **Keyring fix** | The shell no longer asks the keyring for data at startup, which used to trigger an early unlock prompt. | `quickshell/*/services/GoogleCloud.qml` |
+| **Terminal opens tiled** | kitty asks to start maximized. A window rule ignores that so it tiles normally. | `hypr/custom/rules.lua` |
+| **Presets** | Two full-desktop presets, `mary` and `suisei` (colors, wallpaper, lock screen, avatar, banner). | `illogical-impulse/presets/` |
+| **Weather** | City is set by hand instead of GPS. | `illogical-impulse/config.json` (`bar.weather`) |
+| **Trimmed repo** | Configs for apps I no longer use (foot, Kvantum, mpv, Konsole and others) were removed, and the installer no longer references them. The default terminal is kitty. | `sdata/subcmd-install/` |
 
-<details> 
-  <summary>Installation</summary>
+Wallpaper and avatar images are **not** in this repo. The presets point at `~/Pictures/Wallpapers/mary` and
+`~/Pictures/Wallpapers/suisei`. Add your own images there (`home`, `lockscreen`, `avatar`, `custom-image`,
+`sidebar-banner`) or change the paths in the preset files.
 
-   - **IMPORTANT: Hyprland 0.55 Update**: If your distro has not shipped Hyprland 0.55 and/or you're not ready for it, you should switch to the Pre-Hyprland Luaification release. See [the wiki](https://ii.clsty.link/en/ii-qs/01setup/) for more info
-   - Just run `bash <(curl -s https://ii.clsty.link/get)`
-     - Or, clone this repo and run `./setup install`
-     - See [the wiki](https://ii.clsty.link/en/ii-qs/01setup/) for more details
-   - **Keybinds**: Should be somewhat familiar to Windows or GNOME users. Important ones:
-     - `Super`+`/` = keybind list
-     - `Super`+`Enter` = terminal
+## Dependencies
 
+This is an **Arch / CachyOS** setup. Below is what I actually run.
 
-</details>
+**Core, installed by `./setup install` from upstream's `illogical-impulse-*` packages**
 
-<details>
-  <summary>Software overview</summary>
+- Hyprland, `hypridle`, `hyprlock`, `hyprsunset`, `hyprpicker`
+- Quickshell (`illogical-impulse-quickshell-git`) and its Qt 6 stack
+- `matugen`, `kde-material-you-colors` (in the Python environment the installer creates), `fuzzel`,
+  `wlogout`, `cliphist`
+- PipeWire audio, screen capture tools, fonts and themes
+- KDE pieces that the dotfiles depend on: `plasma-workspace` and `kwin` (needed by `xdg-desktop-portal-kde`),
+  `plasma-nm`, `bluedevil`, `polkit-kde-agent`, Dolphin, System Settings. They are libraries and helpers here;
+  the Plasma desktop itself is not used.
 
-  | Software | Purpose |
-  | ------------- | ------------- |
-  | [Hyprland](https://github.com/hyprwm/hyprland) | The compositor (manages and renders windows) |
-  | [Quickshell](https://quickshell.outfoxxed.me/) | A QtQuick-based widget system, used for the status bar, sidebars, etc. |
-  | Others | See [deps-info.md](https://github.com/end-4/dots-hyprland/blob/main/sdata/deps-info.md) |
+See [`sdata/deps-info.md`](../sdata/deps-info.md) for the full upstream list.
 
-</details>
+**My additions**
 
-<details>
-    <summary>Discord</summary>
-        <a href="https://discord.gg/GtdRBXgMwq"> Server link</a> | I hope this provides a friendlier environment for support without needing me to personally accept every friend request/DM. For real issues, prefer GitHub
+| Package | Used for |
+|---|---|
+| `kitty`, `fish`, `starship` | terminal, shell, prompt |
+| `power-profiles-daemon`, `upower` | AC and battery profile switching |
+| `sddm` | login manager (auto-login) |
+| `gnome-keyring` | keyring, unlocked from the shell lock screen |
+| `limine`, `snapper` | bootloader and Btrfs snapshots |
+| `firefox`, `brave-bin`, `kate` | browsers, editor |
 
-</details>
+## Install
 
-<div align="center">
-    <h2>• screenshots •</h2>
-    <h3></h3>
-</div>
+> Read the scripts first, and back up your own `~/.config`.
 
-<div align="center">
-    <img src="assets/illogical-impulse.svg" alt="illogical-impulse logo" style="float:left; width:400;">
-</div>
+```bash
+sudo pacman -S --needed git
+git clone --recursive https://github.com/aldoyfa/dots-hyprland ~/dots-hyprland
+cd ~/dots-hyprland
+./setup install
+```
 
-Widget system: Quickshell | Support: Yes
+Then log out, pick the **Hyprland** session, and log in.
 
-[Showcase video](https://www.youtube.com/watch?v=RPwovTInagE)
+Afterwards:
 
-| AI, settings app | Some widgets |
-|:---|:---------------|
-| <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/5d4e7d07-d0b4-4406-a4c9-ed7ba90e3fe4" /> | <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/6a32395f-9437-4192-8faf-2951a9e84cbe" /> |
-| Window management | wow look its orange |
-| <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/c51bed8b-3670-4d4c-9074-873be224fb8e" /> | <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/98703a66-0743-439f-a721-cef7afa6ab95" /> |
+1. Put wallpapers in `~/Pictures/Wallpapers/` (see above), or pick one in the shell's wallpaper picker.
+2. If your monitors differ, edit `INTERNAL_MODE` and `EXTERNAL_MODE` in `hypr/custom/scripts/display-mode.sh`.
+3. Set the weather city, idle timers and other options in the shell's Settings app.
 
-<div align="center">
-    <h2>• thank you •</h2>
-    <h3></h3>
-</div>
+### One password prompt (SDDM autologin)
 
- - [@clsty](https://github.com/clsty) for making the dotfiles accessible by taking care of the install script and many other things
- - [@midn8hustlr](https://github.com/midn8hustlr) for greatly improving the color generation system
- - [@outfoxxed](https://github.com/outfoxxed/) for being extremely supportive in my Quickshell journey
- - Quickshell: [Soramane](https://github.com/caelestia-dots/shell/), [FridayFaerie](https://github.com/FridayFaerie/quickshell), [nydragon](https://github.com/nydragon/nysh)
- - AGS: [Aylur](https://github.com/Aylur/dotfiles/tree/ags-pre-ts), [kotontrion](https://github.com/kotontrion/dotfiles)
- - EWW: [fufexan](https://github.com/fufexan/dotfiles)
+This part lives in `/etc`, so the repo does not install it. Create `/etc/sddm.conf.d/autologin.conf`:
 
-<div align="center">
-    <h2>• stonks •</h2>
-    <h3></h3>
-</div>
+```ini
+[Autologin]
+User=YOUR_USERNAME
+Session=hyprland
+```
 
-- I promise not to attempt an +ULTRARICOSHOT irl... Coins can go here: https://github.com/sponsors/end-4
-- Tentacle cat hub twinkle internet points (without the sketchy style because i dont like that one)
+Enable SDDM with `sudo systemctl enable --force sddm.service`. In the shell config, keep
+`lock.launchOnStartup` and `lock.security.unlockKeyring` set to `true`.
 
-[![Star history](https://repostars.dev/api/og?repos=end-4%2Fdots-hyprland&theme=dark)](https://repostars.dev/?repos=end-4%2Fdots-hyprland&theme=sakura)
+Trade-off: nobody types a password at the login screen, so the session starts behind the shell's lock
+screen. If you want a normal login, skip this section.
 
+## Usage
 
----
+| Keys | Action |
+|---|---|
+| `Super` (tap) | Launcher and search. Type `<` to list keybinds. |
+| `Super + Enter` | Terminal (kitty) |
+| `Super + Escape` | Shell settings |
+| `Super + P` | Display mode menu |
+| `Super + D` | Toggle maximize |
+| `Ctrl + Super + R` | Restart the shell |
+| `Ctrl + Super + Alt + /` | Edit my custom keybinds |
 
-<div align="center">
-    <h2>• previous styles •</h2>
-    <h3></h3>
-</div>
+My changes go in `dots/.config/hypr/custom/` (keybinds, rules, startup commands), so the upstream files stay
+untouched.
 
-- **Unsupported!**
-- **Source**: illogical-impulse AGS in `ii-ags` branch, others in `archive` branch.
-- List is in reverse chronological order
+## Repo layout
 
-### illogical-impulse (AGS)
+| Path | Contents |
+|---|---|
+| `dots/.config/hypr/` | Hyprland Lua config. My changes are in `custom/`. |
+| `dots/.config/quickshell/end4-pC/` | The shell I run |
+| `dots/.config/quickshell/ii/` | Upstream shell, kept as a fallback |
+| `dots/.config/illogical-impulse/` | Shell settings and my presets |
+| `dots/.config/` (kitty, fish, fuzzel, matugen, wlogout, and others) | Other app configs |
+| `sdata/`, `setup` | Upstream installer and multi-distro scripts |
+| `dots-extra/` | Upstream optional extras, which I don't use |
 
-Widget system: AGS | Support: No
+## Credits
 
-| AI | Common widgets |
-|:---|:---------------|
-| ![image](https://github.com/user-attachments/assets/9d7af13f-89ef-470d-ba78-d2288b79cf60) | ![image](https://github.com/end-4/dots-hyprland/assets/97237370/406b72b6-fa38-4f0d-a6c4-4d7d5d5ddcb7) |
-| Window management | Weeb power |
-| ![image](https://github.com/user-attachments/assets/02983b9b-79ba-4c25-8717-90bef2357ae5) | ![image](https://github.com/user-attachments/assets/bbb332ec-962a-4e88-a95b-486d0bd8ce76) |
+- [**end-4**](https://github.com/end-4/dots-hyprland) for illogical-impulse, the base of everything here,
+  and [@clsty](https://github.com/clsty) for the install script
+- [**pctrade**](https://github.com/pctrade/end4-pC) for the `end4-pC` shell fork
+- [**outfoxxed**](https://github.com/outfoxxed/) for Quickshell, and the [Hyprland](https://hypr.land) project
 
-#### m3ww
+## License
 
-Widget system: EWW | Support: No
-
-<a href="https://streamable.com/85ch8x">
-<img src="https://github.com/end-4/dots-hyprland/assets/97237370/09533e64-b6d7-47eb-a840-ee90c6776adf" alt="Material Eww!">
-</a>
-
-#### NovelKnock
-
-Widget system: EWW | Support: No
-
-<a href="https://streamable.com/7vo61k">
-<img src="https://github.com/end-4/dots-hyprland/assets/97237370/42903d03-bf6f-49d4-be7f-dd77e6cb389d" alt="Desktop Preview">
-</a>
-
-#### Hybrid
-
-Widget system: EWW | Support: No
-
-<a href="https://streamable.com/4oogot">
-<img src="https://github.com/end-4/dots-hyprland/assets/97237370/190deb1e-f6f5-46ce-8cf0-9b39944c079d" alt="click the circles!">
-</a>
-
-#### Windoes
-
-Widget system: EWW | Support: No
-
-<a href="https://streamable.com/5qx614">
-<img src="https://github.com/end-4/dots-hyprland/assets/97237370/b15317b1-f295-49f5-b90c-fb6328b8d886" alt="Desktop Preview">
-</a>
-
-
-
-<div align="center">
-    <h2>• inspirations/copying •</h2>
-    <h3></h3>
-</div>
-
- - Inspiration: osu!lazer (Hybrid), Windows 11 (Windoes), AvdanOS (NovelKnock), Material Design 3 (m3ww & later)
- - Copying: Absolutely, feel free. Just follow the license and it's all good
- 
+[GPL-3.0](../LICENSE), same as upstream.

@@ -9,7 +9,7 @@
 version: "1.0"
 user_preferences:
   shell: "fish" # fish | zsh
-  terminal: "foot" # kitty | foot
+  terminal: "kitty" # kitty | foot
   keybindings: "default" # default | vim
 patterns:
   # Always install these files
@@ -30,12 +30,6 @@ patterns:
     condition:
       type: "shell"
       value: "zsh"
-  - from: "dots/.config/foot"
-    to: "$XDG_CONFIG_HOME/foot"
-    mode: "sync"
-    condition:
-      type: "terminal"
-      value: "foot"
   - from: "dots/.config/kitty"
     to: "$XDG_CONFIG_HOME/kitty"
     mode: "sync"
@@ -60,9 +54,6 @@ patterns:
   - from: "dots/.local/share/icons"
     to: "$XDG_DATA_HOME/icons"
     mode: "soft"
-  - from: "dots/.local/share/konsole"
-    to: "$XDG_DATA_HOME/konsole"
-    mode: "soft"
   # Fontconfig (default - fontsets handled separately if FONTSET_DIR_NAME is set)
   - from: "dots/.config/fontconfig"
     to: "$XDG_CONFIG_HOME/fontconfig"
@@ -74,14 +65,8 @@ patterns:
   - from: "dots/.config/kde-material-you-colors"
     to: "$XDG_CONFIG_HOME/kde-material-you-colors"
     mode: "sync"
-  - from: "dots/.config/Kvantum"
-    to: "$XDG_CONFIG_HOME/Kvantum"
-    mode: "sync"
   - from: "dots/.config/matugen"
     to: "$XDG_CONFIG_HOME/matugen"
-    mode: "sync"
-  - from: "dots/.config/mpv"
-    to: "$XDG_CONFIG_HOME/mpv"
     mode: "sync"
   - from: "dots/.config/qt5ct"
     to: "$XDG_CONFIG_HOME/qt5ct"
@@ -96,12 +81,6 @@ patterns:
     to: "$XDG_CONFIG_HOME/xdg-desktop-portal"
     mode: "sync"
   # MISC config files (individual files in .config)
-  - from: "dots/.config/chrome-flags.conf"
-    to: "$XDG_CONFIG_HOME/chrome-flags.conf"
-    mode: "soft"
-  - from: "dots/.config/code-flags.conf"
-    to: "$XDG_CONFIG_HOME/code-flags.conf"
-    mode: "soft"
   - from: "dots/.config/darklyrc"
     to: "$XDG_CONFIG_HOME/darklyrc"
     mode: "soft"
