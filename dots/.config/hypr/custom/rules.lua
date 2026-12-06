@@ -31,3 +31,9 @@ hl.window_rule({
     float = true,
 })
 
+
+-- Terminal: ignore kitty's own "maximize" request so it opens tiled instead of maximized
+hl.window_rule({
+    match = { class = "^(kitty)$" },
+    suppress_event = "maximize",
+})

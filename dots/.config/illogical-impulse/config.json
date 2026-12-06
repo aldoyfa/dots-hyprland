@@ -107,7 +107,7 @@
       "pauseBelowPercent": 0,
       "pauseOnBattery": false
     },
-    "lockWall": "/home/nagikaz/Data/Pictures/slide/Mary 1.jpeg",
+    "lockWall": "/home/nagikaz/Pictures/Wallpapers/mary/lockscreen.jpeg",
     "parallax": {
       "autoVertical": false,
       "enableSidebar": false,
@@ -124,7 +124,7 @@
     "splitSide": "left",
     "thumbnailPath": "",
     "wallpaperAnimation": "transition",
-    "wallpaperPath": "/home/nagikaz/Data/Pictures/slide/Mary 2.jpeg",
+    "wallpaperPath": "/home/nagikaz/Pictures/Wallpapers/mary/home.jpeg",
     "widgets": {
       "blurRadius": 32,
       "blurWidgets": false,
@@ -187,7 +187,7 @@
       },
       "customImage": {
         "enable": true,
-        "path": "/home/nagikaz/Data/Pictures/slide/mary/custom-image.jpeg",
+        "path": "/home/nagikaz/Pictures/Wallpapers/mary/custom-image.jpeg",
         "placementStrategy": "free",
         "shape": "Slanted",
         "size": 253.3671875,
@@ -319,7 +319,7 @@
         "sizeMode": "1x2",
         "x": 1632,
         "y": 276,
-        "z": 62
+        "z": 74
       },
       "worldClock": {
         "clockCount": 3,
@@ -443,9 +443,9 @@
     "verbose": true,
     "vertical": false,
     "weather": {
-      "city": "",
+      "city": "Bandung",
       "enable": false,
-      "enableGPS": true,
+      "enableGPS": false,
       "fetchInterval": 10,
       "useUSCS": false
     },
@@ -559,8 +559,8 @@
     },
     "idle": {
       "lock": 300,
-      "screenOff": 600,
-      "suspend": 10800
+      "screenOff": 330,
+      "suspend": 600
     },
     "input": {
       "followMouse": 1,
@@ -631,11 +631,11 @@
       "size": 110
     },
     "centerClock": false,
-    "launchOnStartup": false,
+    "launchOnStartup": true,
     "materialShapeChars": true,
     "security": {
       "requirePasswordToPower": false,
-      "unlockKeyring": false
+      "unlockKeyring": true
     },
     "showLockedText": false,
     "showMedia": true,
@@ -689,8 +689,8 @@
     "weeb": 2
   },
   "profile": {
-    "avatarPath": "/home/nagikaz/Data/Pictures/slide/mary",
-    "avatarPicture": "/home/nagikaz/Data/Pictures/slide/mary/avatar.jpeg",
+    "avatarPath": "/home/nagikaz/Pictures/Wallpapers/mary",
+    "avatarPicture": "/home/nagikaz/Pictures/Wallpapers/mary/avatar.jpeg",
     "descriptionText": "::distro::",
     "displayName": "",
     "onlinePresets": true,
@@ -727,7 +727,7 @@
     "systemAudio": false
   },
   "screenSnip": {
-    "savePath": "/home/nagikaz/Data/Pictures/Screenshots"
+    "savePath": "/home/nagikaz/Pictures/Screenshots"
   },
   "search": {
     "clipboardPins": [],
@@ -770,7 +770,7 @@
     "banner": true,
     "bannerFocusX": 0.5,
     "bannerFocusY": 0.5,
-    "bannerImage": "/home/nagikaz/Data/Pictures/slide/suisei/sidebar-banner.jpg",
+    "bannerImage": "/home/nagikaz/Pictures/Wallpapers/mary/sidebar-banner.jpeg",
     "booru": {
       "allowNsfw": false,
       "defaultProvider": "yandere",
@@ -926,7 +926,7 @@
     "showSearchbar": true,
     "sortMode": "time",
     "useSystemFileDialog": false,
-    "userPath": "/home/nagikaz/Data/Pictures/slide",
+    "userPath": "/home/nagikaz/Pictures/Wallpapers",
     "wallhavenApiKey": "",
     "wallhavenCategories": "111",
     "wallhavenColors": "",

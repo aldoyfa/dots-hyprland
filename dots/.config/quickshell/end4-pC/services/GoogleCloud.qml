@@ -95,9 +95,9 @@ Singleton {
         }
     }
 
-    Component.onCompleted: {
-        loadKeyIfPossible();
-    }
+    // Don't ask the keyring at startup: it is still locked until the lock screen unlocks it.
+    // onLoadedChanged below loads the key once KeyringStorage has fetched the data.
+    Component.onCompleted: {}
 
     Connections {
         target: KeyringStorage

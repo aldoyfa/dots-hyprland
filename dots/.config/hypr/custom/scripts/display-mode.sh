@@ -6,6 +6,7 @@
 # The chosen layout is persisted to ~/.config/hypr/monitors.lua (sourced by hyprland.lua).
 
 INTERNAL_MODE="1920x1080@165.01"
+EXTERNAL_MODE="1920x1080@74.97"
 MONITORS_CONF="$HOME/.config/hypr/monitors.lua"
 
 monitors="$(hyprctl monitors all -j 2>/dev/null)"
@@ -39,17 +40,17 @@ need_external() {
 case "$1" in
     mirror)
         need_external
-        apply "$int_on, position = '0x0'" "output = '$external', mode = 'preferred', mirror = '$internal', disabled = false"
+        apply "$int_on, position = '0x0'" "output = '$external', mode = '$EXTERNAL_MODE', mirror = '$internal', disabled = false"
         notify "Duplicate"
         ;;
     extend-right)
         need_external
-        apply "$int_on, position = '0x0'" "output = '$external', mode = 'preferred', position = 'auto-right', scale = 1, disabled = false"
+        apply "$int_on, position = '0x0'" "output = '$external', mode = '$EXTERNAL_MODE', position = 'auto-right', scale = 1, disabled = false"
         notify "Extend, $external on the right"
         ;;
     extend-left)
         need_external
-        apply "output = '$external', mode = 'preferred', position = 'auto-left', scale = 1, disabled = false" "$int_on, position = 'auto-right'"
+        apply "output = '$external', mode = '$EXTERNAL_MODE', position = 'auto-left', scale = 1, disabled = false" "$int_on, position = 'auto-right'"
         notify "Extend, $external on the left"
         ;;
     internal)
@@ -62,7 +63,7 @@ case "$1" in
         ;;
     external)
         need_external
-        apply "output = '$external', mode = 'preferred', position = '0x0', scale = 1, disabled = false" "output = '$internal', disabled = true"
+        apply "output = '$external', mode = '$EXTERNAL_MODE', position = '0x0', scale = 1, disabled = false" "output = '$internal', disabled = true"
         notify "External display only"
         ;;
     ensure)
