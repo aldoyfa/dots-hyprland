@@ -37,19 +37,15 @@ Presets page. I only changed the wallpapers. The orange accent color is set in t
 | Area | What it does | Where |
 |---|---|---|
 | **Display modes** | `Super+P` opens a menu: duplicate, extend left or right, laptop only, external only. The choice is saved and survives reboots. | `hypr/custom/scripts/display-mode.sh`, `monitor-menu.sh`, `hypr/monitors.lua` |
-| **Refresh rates** | Laptop panel at 165 Hz, external HDMI monitor at 75 Hz. | `display-mode.sh` |
-| **Power profiles** | Plugged in = `performance`. On battery = `power-saver`. Switches by itself when you plug or unplug. | `hypr/custom/scripts/power-profile.sh` |
-| **Idle and sleep** | Lock at 5 min, screen off at 5.5 min. Sleep after 10 min **only on battery**, never on AC. | `hypr/hypridle.conf`, `hypr/custom/scripts/suspend-on-battery.sh` |
 | **One password prompt** | Auto-login into Hyprland, then the shell's lock screen asks for the password once and also unlocks the keyring. | `illogical-impulse/config.json` (`lock.*`) and [SDDM autologin](#one-password-prompt-sddm-autologin) |
 | **Keyring fix** | The shell no longer asks the keyring for data at startup, which used to trigger an early unlock prompt. | `quickshell/*/services/GoogleCloud.qml` |
 | **Terminal opens tiled** | kitty asks to start maximized. A window rule ignores that so it tiles normally. | `hypr/custom/rules.lua` |
-| **Presets** | Two saved presets, `mary` and `suisei`. The look is the online Suisei V2 preset with my own wallpapers (wallpaper, lock screen, avatar, banner). | `illogical-impulse/presets/` |
-| **Weather** | City is set by hand instead of GPS. | `illogical-impulse/config.json` (`bar.weather`) |
+| **Preset** | A saved full-desktop preset, `mary` (colors, wallpaper, lock screen, avatar, banner), on top of the Suisei V2 look. | `illogical-impulse/presets/mary.json` |
 | **Trimmed repo** | Configs for apps I no longer use (foot, Kvantum, mpv, Konsole and others) were removed, and the installer no longer references them. The default terminal is kitty. | `sdata/subcmd-install/` |
 
-Wallpaper and avatar images are **not** in this repo. The presets point at `~/Pictures/Wallpapers/mary` and
-`~/Pictures/Wallpapers/suisei`. Add your own images there (`home`, `lockscreen`, `avatar`, `custom-image`,
-`sidebar-banner`) or change the paths in the preset files.
+The preset's images are **not** in this repo, and its paths point at the author's own folders. Before
+applying it, change the paths in `illogical-impulse/presets/mary.json` to your own images, or put your
+images in one general folder (for example `~/Pictures/Wallpapers`) and point the preset there.
 
 ## Dependencies
 
@@ -73,7 +69,6 @@ See [`sdata/deps-info.md`](../sdata/deps-info.md) for the full upstream list.
 | Package | Used for |
 |---|---|
 | `kitty`, `fish`, `starship` | terminal, shell, prompt |
-| `power-profiles-daemon`, `upower` | AC and battery profile switching |
 | `sddm` | login manager (auto-login) |
 | `gnome-keyring` | keyring, unlocked from the shell lock screen |
 | `limine`, `snapper` | bootloader and Btrfs snapshots |
@@ -94,9 +89,9 @@ Then log out, pick the **Hyprland** session, and log in.
 
 Afterwards:
 
-1. Put wallpapers in `~/Pictures/Wallpapers/` (see above), or pick one in the shell's wallpaper picker.
+1. Put your wallpapers in a folder such as `~/Pictures/Wallpapers/` and pick one in the shell's wallpaper picker, or fix the preset paths (see above).
 2. If your monitors differ, edit `INTERNAL_MODE` and `EXTERNAL_MODE` in `hypr/custom/scripts/display-mode.sh`.
-3. Set the weather city, idle timers and other options in the shell's Settings app.
+3. Adjust the remaining options (bar, widgets and so on) in the shell's Settings app.
 
 ### One password prompt (SDDM autologin)
 
