@@ -8,6 +8,15 @@ My personal desktop config for **CachyOS + Hyprland**, built on top of
 
 </div>
 
+<p align="center">
+  <img src="assets/desktop.webp" alt="My desktop: Mary wallpaper with the Suisei V2 widget layout" width="100%">
+</p>
+
+The layout and widgets are the **Suisei V2** preset from the online preset gallery
+([blapples.github.io](https://blapples.github.io)), which you can browse and install from the shell's
+Presets page. I only changed the wallpapers. The orange accent color is set in the shell config
+(`appearance.palette.accentColor`), not picked from the wallpaper.
+
 > This is a **personal config**, tuned to my own laptop and habits. It is shared as a reference, not as a
 > supported product. Expect hardcoded paths, my own presets, and choices that may not suit you.
 
@@ -34,7 +43,7 @@ My personal desktop config for **CachyOS + Hyprland**, built on top of
 | **One password prompt** | Auto-login into Hyprland, then the shell's lock screen asks for the password once and also unlocks the keyring. | `illogical-impulse/config.json` (`lock.*`) and [SDDM autologin](#one-password-prompt-sddm-autologin) |
 | **Keyring fix** | The shell no longer asks the keyring for data at startup, which used to trigger an early unlock prompt. | `quickshell/*/services/GoogleCloud.qml` |
 | **Terminal opens tiled** | kitty asks to start maximized. A window rule ignores that so it tiles normally. | `hypr/custom/rules.lua` |
-| **Presets** | Two full-desktop presets, `mary` and `suisei` (colors, wallpaper, lock screen, avatar, banner). | `illogical-impulse/presets/` |
+| **Presets** | Two saved presets, `mary` and `suisei`. The look is the online Suisei V2 preset with my own wallpapers (wallpaper, lock screen, avatar, banner). | `illogical-impulse/presets/` |
 | **Weather** | City is set by hand instead of GPS. | `illogical-impulse/config.json` (`bar.weather`) |
 | **Trimmed repo** | Configs for apps I no longer use (foot, Kvantum, mpv, Konsole and others) were removed, and the installer no longer references them. The default terminal is kitty. | `sdata/subcmd-install/` |
 
@@ -137,6 +146,7 @@ untouched.
 - [**end-4**](https://github.com/end-4/dots-hyprland) for illogical-impulse, the base of everything here,
   and [@clsty](https://github.com/clsty) for the install script
 - [**pctrade**](https://github.com/pctrade/end4-pC) for the `end4-pC` shell fork
+- The author of the **Suisei V2** preset from the [online preset gallery](https://blapples.github.io)
 - [**outfoxxed**](https://github.com/outfoxxed/) for Quickshell, and the [Hyprland](https://hypr.land) project
 
 ## License
